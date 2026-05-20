@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="navbar.css" />
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Technologies | SoftCore</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    /* Custom Cursor - Disabled on mobile */
+    @media (min-width: 769px) {
+      body {
+        cursor: none;
+      }
+      
+      .cursor {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition: all 0.1s ease;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: difference;
+      }
+
+      .cursor-dot {
+        width: 6px;
+        height: 6px;
+        background: #06b6d4;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: normal;
+      }
+
+      .cursor.hover {
+        width: 50px;
+        height: 50px;
+        background: rgba(6, 182, 212, 0.2);
+        border-color: #06b6d4;
+      }
+    }
+
+    /* Hide cursor on mobile */
+    @media (max-width: 768px) {
+      .cursor, .cursor-dot {
+        display: none;
+      }
+    }
+
+    .navbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(6, 182, 212, 0.1);
+      border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    @media (min-width: 768px) {
+      .navbar {
+        padding: 20px 0;
+      }
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      color: #0f172a;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .logo {
+        font-size: 1.8rem;
+        gap: 10px;
+      }
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo i {
+      color: #06b6d4;
+      font-size: 1.8rem;
+    }
+
+    @media (min-width: 768px) {
+      .logo i {
+        font-size: 2rem;
+      }
+    }
+
+    .back-btn {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .back-btn {
+        padding: 12px 28px;
+        font-size: 1rem;
+      }
+    }
+
+    .back-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s, height 0.5s;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(135deg, #0891b2, #2563eb);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4);
+    }
+
+    .back-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 50px 0 40px;
+      color: white;
+    }
+
+    @media (min-width: 768px) {
+      .page-header {
+        padding: 80px 0 60px;
+      }
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 15px;
+      animation: fadeInUp 1s ease;
+      text-shadow: 0 2px 10px rgba(6, 182, 212, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .page-header h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .page-header h1 {
+        font-size: 3.5rem;
+      }
+    }
+
+    .page-header p {
+      font-size: 1rem;
+      opacity: 0.95;
+      animation: fadeInUp 1s ease 0.2s both;
+      padding: 0 15px;
+    }
+
+    @media (min-width: 768px) {
+      .page-header p {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .page-header p {
+        font-size: 1.3rem;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      padding: 30px 0 60px;
+    }
+
+    @media (min-width: 640px) {
+      .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tech-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px;
+        padding: 40px 0 80px;
+      }
+    }
+
+    .tech-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 30px 25px;
+      box-shadow: 0 15px 30px rgba(6, 182, 212, 0.15);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .tech-card {
+        border-radius: 30px;
+        padding: 40px 32px;
+      }
+    }
+
+    .tech-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .tech-card:hover::before {
+      transform: translateX(0);
+    }
+
+    @media (min-width: 1024px) {
+      .tech-card:hover {
+        transform: translateY(-20px) scale(1.02);
+        box-shadow: 0 40px 80px rgba(6, 182, 212, 0.3);
+        border-color: rgba(6, 182, 212, 0.4);
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .tech-card:active {
+        transform: scale(0.98);
+        box-shadow: 0 20px 40px rgba(6, 182, 212, 0.25);
+      }
+    }
+
+    .tech-icon {
+      font-size: 2.8rem;
+      color: #06b6d4;
+      margin-bottom: 20px;
+      transition: all 0.5s ease;
+    }
+
+    @media (min-width: 768px) {
+      .tech-icon {
+        font-size: 3.5rem;
+        margin-bottom: 25px;
+      }
+    }
+
+    .tech-card:hover .tech-icon {
+      transform: scale(1.15) rotate(5deg);
+      color: #3b82f6;
+    }
+
+    .tech-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+      transition: color 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .tech-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+    }
+
+    .tech-card:hover h3 {
+      color: #06b6d4;
+    }
+
+    .tech-card p {
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 768px) {
+      .tech-card p {
+        line-height: 1.7;
+        margin-bottom: 25px;
+        font-size: 1.05rem;
+      }
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .tech-tags {
+        gap: 10px;
+      }
+    }
+
+    .tag {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.1));
+      color: #0891b2;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .tag {
+        padding: 6px 16px;
+        font-size: 0.9rem;
+      }
+    }
+
+    .tech-card:hover .tag {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      color: white;
+      transform: scale(1.05);
+      border-color: transparent;
+    }
+
+    .stats-section {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 40px 25px;
+      margin: 30px 0;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .stats-section {
+        border-radius: 40px;
+        padding: 60px 40px;
+        margin: 40px 0;
+      }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stats-grid {
+        gap: 40px;
+      }
+    }
+
+    .stat-item {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      padding: 15px;
+      border-radius: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .stat-item {
+        padding: 20px;
+      }
+    }
+
+    .stat-item:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 1024px) {
+      .stat-item:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(6, 182, 212, 0.5);
+    }
+
+    @media (min-width: 768px) {
+      .stat-number {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stat-number {
+        font-size: 3.5rem;
+      }
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    @media (min-width: 768px) {
+      .stat-label {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stat-label {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 15px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 25px;
+      padding: 30px 20px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+      transform: scale(0.7);
+      transition: all 0.3s ease;
+      box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .modal-content {
+        border-radius: 30px;
+        padding: 40px;
+        width: 90%;
+      }
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(6, 182, 212, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .modal-header {
+        gap: 15px;
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+      }
+    }
+
+    .modal-header i {
+      font-size: 2rem;
+      color: #06b6d4;
+    }
+
+    @media (min-width: 768px) {
+      .modal-header i {
+        font-size: 2.5rem;
+      }
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+
+    @media (min-width: 768px) {
+      .modal-header h2 {
+        font-size: 2rem;
+      }
+    }
+
+    .modal-body {
+      color: #475569;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body {
+        line-height: 1.8;
+        font-size: 1rem;
+      }
+    }
+
+    .modal-body h3 {
+      color: #0f172a;
+      margin: 20px 0 15px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body h3 {
+        font-size: 1.3rem;
+      }
+    }
+
+    .modal-body h3 i {
+      color: #06b6d4;
+      margin-right: 8px;
+      font-size: 1rem;
+    }
+
+    .modal-body ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .modal-body li {
+      padding: 6px 0;
+      padding-left: 22px;
+      position: relative;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body li {
+        padding: 8px 0;
+        padding-left: 25px;
+        font-size: 1rem;
+      }
+    }
+
+    .modal-body li:before {
+      content: "▹";
+      color: #06b6d4;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #94a3b8;
+      transition: all 0.3s ease;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+    }
+
+    @media (min-width: 768px) {
+      .close-modal {
+        top: 20px;
+        right: 20px;
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    .close-modal:hover {
+      color: white;
+      background: #06b6d4;
+      transform: rotate(90deg);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      color: white;
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer {
+        padding: 40px 0;
+        font-size: 1rem;
+      }
+    }
+
+    /* Touch device optimizations */
+    @media (hover: none) {
+      .tech-card:hover .tech-icon {
+        transform: none;
+      }
+      
+      .tech-card:active .tech-icon {
+        transform: scale(1.1);
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <section class="page">
+      <div class="left-menu">
+        <div class="left-menu-child"></div>
+        <div class="status">
+          <div class="profile-status">
+            <img class="profile-icon" alt="" src="assets/Profile@2x.png" />
+            <div class="available"></div>
+          </div>
+        </div>
+        <div class="profile">
+          <div class="container-profile">
+            <div class="details">
+              <div class="languages-name">Angga xpplg3</div>
+            </div>
+            <div class="profession">
+              <div class="font-end-developer">Front-end Developer</div>
+            </div>
+            <div class="socials">
+              <img class="facebook-icon" alt="" src="Facebook.svg" />
+              <img class="facebook-icon" alt="" src="Instagram.svg" />
+              <img class="facebook-icon" alt="" src="Twitter.svg" />
+              <img class="facebook-icon" alt="" src="Linkeding.svg" />
+              <img class="facebook-icon" alt="" src="Youtube.svg" />
+              <img class="facebook-icon" alt="" src="Dribbble.svg" />
+            </div>
+          </div>
+        </div>
+        <div class="menu"><div class="menu-child"></div></div>
+        <div class="personal-info">
+          <div class="descriptors">
+            <div class="item-details">
+              <div class="age-container">
+                <div class="age-container-child"></div>
+                <div class="age">Age:</div>
+              </div>
+              <div class="location-values">16</div>
+            </div>
+            <div class="identifiers">
+              <div class="item-info">
+                <div class="work-lifestyle-labels">
+                  <div class="work-lifestyle-labels-child"></div>
+                  <div class="age">Residence:</div>
+                </div>
+                <div class="location-values">ID</div>
+              </div>
+              <div class="item-info2">
+                <div class="work-lifestyle-labels">
+                  <div class="work-lifestyle-labels-item"></div>
+                  <div class="age">Freelance:</div>
+                </div>
+                <div class="available2">Available</div>
+              </div>
+              <div class="item-info3">
+                <div class="work-lifestyle-labels">
+                  <div class="work-lifestyle-labels-inner"></div>
+                  <div class="age">Address:</div>
+                </div>
+                <div class="location-values">magak, indonesia</div>
+              </div>
+              <div class="identifiers-child"></div>
+            </div>
+          </div>
+        </div>
+        <div class="language-details-wrapper">
+          <div class="language-details">
+            <div class="languages-name">Languages</div>
+            <div class="language-levels">
+              <div class="item-details">
+                <div class="font-end-developer">Indonesian</div>
+                <div class="language-separator">100%</div>
+              </div>
+              <div class="line-wrapper">
+                <div class="line"><div class="line-child"></div><div class="line-item"></div></div>
+              </div>
+              <div class="secondary-language">
+                <div class="item-details">
+                  <div class="font-end-developer">Jawa</div>
+                  <div class="div">80%</div>
+                </div>
+                <div class="line2"><div class="line-child"></div><div class="progress-bar"></div></div>
+              </div>
+              <div class="english-language">
+                <div class="language-item-english">
+                  <div class="font-end-developer">English</div>
+                  <div class="div">60%</div>
+                </div>
+                <div class="line3"><div class="line-child"></div><div class="spanish-progress-bar"></div></div>
+                <div class="english-language-child"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="skills">Skills</div>
+        <div class="skill-sets">
+          <div class="set-info">
+            <div class="item-details">
+              <div class="font-end-developer">Html</div>
+              <div class="div">90%</div>
+            </div>
+            <div class="line2"><div class="line-child"></div><div class="frontend-skill-bars"></div></div>
+          </div>
+          <div class="set-info">
+            <div class="item-details">
+              <div class="font-end-developer">CSS</div>
+              <div class="wordpress-info">85%</div>
+            </div>
+            <div class="line2"><div class="line-child"></div><div class="line-child4"></div></div>
+          </div>
+          <div class="set-info">
+            <div class="frame-wrapper">
+              <div class="js-parent">
+                <div class="font-end-developer">JS</div>
+                <div class="div">80%</div>
+              </div>
+            </div>
+            <div class="line6"><div class="line-child"></div><div class="line-child6"></div></div>
+          </div>
+          <div class="item-details">
+            <div class="font-end-developer">GitHub</div>
+            <div class="div4">75%</div>
+          </div>
+          <div class="level-boostrap">
+            <div class="line7"><div class="line-child"></div><div class="line-child8"></div></div>
+          </div>
+          <div class="name-boostrap-parent">
+            <div class="language-item-english">
+              <div class="font-end-developer">Bootstrap</div>
+              <div class="wordpress-info">85%</div>
+            </div>
+            <div class="line8"><div class="line-child"></div><div class="line-child4"></div></div>
+            <div class="frame-child"></div>
+          </div>
+        </div>
+        <div class="extra-skills-title">
+          <div class="languages-name">Extra Skills</div>
+        </div>
+        <div class="extra-skills-wrapper">
+          <div class="extra-skill-grid">
+            <div class="columns">
+              <div class="skill-sets-extra">
+                <div class="icons"><div class="icons2"><div class="icons3"><div class="icons2"><div class="icons-child"></div><div class="icons-item"></div></div></div></div></div>
+              </div>
+              <div class="font-end-developer">Bootstrap, Materialize</div>
+            </div>
+            <div class="columns">
+              <div class="skill-sets-extra">
+                <div class="icons"><div class="icons2"><div class="icons3"><div class="icons2"><div class="icons-child"></div><div class="icons-item"></div></div></div></div></div>
+              </div>
+              <div class="font-end-developer">Stylus, Sass, Less</div>
+            </div>
+            <div class="columns">
+              <div class="skill-sets-extra">
+                <div class="icons"><div class="icons2"><div class="icons3"><div class="icons2"><div class="icons-child"></div><div class="icons-item"></div></div></div></div></div>
+              </div>
+              <div class="font-end-developer">Gulp, Webpack, Grunt</div>
+            </div>
+            <div class="columns">
+              <div class="skill-sets-extra">
+                <div class="icons"><div class="icons2"><div class="icons3"><div class="icons2"><div class="icons-child"></div><div class="icons-item"></div></div></div></div></div>
+              </div>
+              <div class="font-end-developer">GIT Knowledge</div>
+            </div>
+          </div>
+        </div>
+        <div class="menu"><div class="menu-child"></div></div>
+        <div class="cv-button">
+          <button class="buttoncv2">
+            <div class="buttoncv22">
+              <div class="buttoncv">
+                <div class="buttoncv-child"></div>
+                <div class="download-cv-parent">
+                  <div class="download-cv">Download cv</div>
+                  <div class="action-icon">
+                    <img class="download-c-v-icon" alt="" src="Download-C-V-Icon.svg" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  <div class="main-content">
+<!-- Custom Cursor - Only visible on desktop -->
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal()">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="modal-header" id="modalHeader">
+      <i class="fas fa-microchip" id="modalIcon"></i>
+      <h2 id="modalTitle">Technology Name</h2>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- Content will be inserted here -->
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="container">
+  <div class="page-header">
+    <h1 data-aos="fade-up"><i class="fas fa-cube" style="margin-right: 10px;"></i>Our Technologies</h1>
+    <p data-aos="fade-up" data-aos-delay="200">We use cutting-edge technologies to build scalable and robust solutions</p>
+  </div>
+
+  <div class="tech-grid">
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="100" onclick="showTechDetails('React')">
+      <div class="tech-icon"><i class="fab fa-react"></i></div>
+      <h3>React.js</h3>
+      <p>Modern frontend library for building interactive user interfaces with component-based architecture and virtual DOM.</p>
+      <div class="tech-tags">
+        <span class="tag">Frontend</span>
+        <span class="tag">UI/UX</span>
+        <span class="tag">SPA</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="200" onclick="showTechDetails('Node.js')">
+      <div class="tech-icon"><i class="fab fa-node-js"></i></div>
+      <h3>Node.js</h3>
+      <p>JavaScript runtime for building fast and scalable server-side applications, RESTful APIs, and microservices.</p>
+      <div class="tech-tags">
+        <span class="tag">Backend</span>
+        <span class="tag">API</span>
+        <span class="tag">Server</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="300" onclick="showTechDetails('Python')">
+      <div class="tech-icon"><i class="fab fa-python"></i></div>
+      <h3>Python</h3>
+      <p>Versatile programming language for AI, machine learning, data analysis, automation, and backend development.</p>
+      <div class="tech-tags">
+        <span class="tag">AI/ML</span>
+        <span class="tag">Data</span>
+        <span class="tag">Backend</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="400" onclick="showTechDetails('AWS')">
+      <div class="tech-icon"><i class="fab fa-aws"></i></div>
+      <h3>AWS Cloud</h3>
+      <p>Comprehensive cloud platform offering computing power, storage, databases, and various cloud services.</p>
+      <div class="tech-tags">
+        <span class="tag">Cloud</span>
+        <span class="tag">DevOps</span>
+        <span class="tag">Scalable</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="500" onclick="showTechDetails('Docker')">
+      <div class="tech-icon"><i class="fab fa-docker"></i></div>
+      <h3>Docker</h3>
+      <p>Containerization platform for building, shipping, and running applications consistently across environments.</p>
+      <div class="tech-tags">
+        <span class="tag">Containers</span>
+        <span class="tag">DevOps</span>
+        <span class="tag">Deployment</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="600" onclick="showTechDetails('MongoDB')">
+      <div class="tech-icon"><i class="fas fa-database"></i></div>
+      <h3>MongoDB</h3>
+      <p>NoSQL database for modern applications with flexible document schema and high performance.</p>
+      <div class="tech-tags">
+        <span class="tag">Database</span>
+        <span class="tag">NoSQL</span>
+        <span class="tag">Cloud</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-section" data-aos="fade-up">
+    <div class="stats-grid">
+      <div class="stat-item" onclick="showStatDetails('Technologies')">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Technologies</div>
+      </div>
+      <div class="stat-item" onclick="showStatDetails('Projects')">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat-item" onclick="showStatDetails('Uptime')">
+        <div class="stat-number">99.9%</div>
+        <div class="stat-label">Uptime</div>
+      </div>
+      <div class="stat-item" onclick="showStatDetails('Support')">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Support</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2026 SoftCore. All rights reserved. | Powered by Innovation</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  
+
+  </div>
+  <section class="right-menu">
+          <div class="right-menu-child"></div>
+          <button class="contrast-wrapper">
+            <img class="contrast-icon" loading="lazy" alt="" src="Contrast.svg" />
+          </button>
+          <div class="frame-parent8">
+            <div class="home-button-parent">
+              <div class="home-button">
+                <div class="union">
+                  <div class="rectangle-container">
+                    <div class="frame-child5"></div>
+                    <img class="polygon-icon" alt="" src="Polygon-1.svg" />
+                  </div>
+                </div>
+                <div class="home">Home</div>
+              </div>
+              <div class="home-wrapper">
+                <img class="home-icon" alt="" src="Home.svg" />
+              </div>
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Service.svg" />
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Cv.svg" />
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Portfolio.svg" />
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Blog.svg" />
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Contact.svg" />
+            </div>
+          </div>
+        </section>
+</div>
+  
+  <script src="js/technologies.js" defer></script>
+</body>
+</html>

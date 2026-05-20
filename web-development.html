@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="navbar.css" />
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Web Development · SoftCore | aqua tide</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f3fafc;
+      color: #15454f;
+      line-height: 1.7;
+    }
+
+    /* --- navbar natural --- */
+    .navbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(18, 94, 105, 0.06);
+      border-bottom: 1px solid #bfe4ec;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      color: #0c4a5e;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .logo i {
+      color: #0d9488;
+      font-size: 2rem;
+    }
+    .logo:hover { opacity: 0.8; }
+
+    .back-btn {
+      background: #14b8a6;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 16px -6px rgba(20, 184, 166, 0.25);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .back-btn i { font-size: 0.9rem; }
+    .back-btn:hover {
+      background: #0f9b8e;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 22px -8px rgba(13, 148, 136, 0.3);
+    }
+
+    /* hero section — aqua gradient */
+    .hero {
+      background: linear-gradient(145deg, #0d9488 0%, #0e7b89 100%);
+      color: white;
+      padding: 90px 0;
+      text-align: center;
+      border-radius: 0 0 48px 48px;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 30px -10px rgba(13, 148, 136, 0.15);
+    }
+    .hero h1 {
+      font-size: 3.8rem;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 1.4rem;
+      opacity: 0.95;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      padding: 60px 0;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 36px 28px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid #cee9ed;
+      box-shadow: 0 12px 28px -8px rgba(13, 94, 105, 0.06);
+    }
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 28px 38px -12px rgba(13, 140, 140, 0.18);
+      border-color: #9ad2db;
+      background: #fbfefe;
+    }
+    .service-icon {
+      font-size: 2.8rem;
+      color: #0f9b8e;
+      margin-bottom: 24px;
+      transition: transform 0.3s;
+    }
+    .service-card:hover .service-icon {
+      transform: scale(1.08);
+    }
+    .service-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+      color: #0b4a56;
+    }
+    .service-card p {
+      color: #30656e;
+    }
+
+    /* tech stack section */
+    .tech-stack {
+      background: #e5f4f2;
+      padding: 70px 48px;
+      border-radius: 48px;
+      margin: 50px 0;
+    }
+    .tech-stack h2 {
+      text-align: center;
+      font-size: 2.6rem;
+      margin-bottom: 48px;
+      color: #09424b;
+    }
+    .tech-icons {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .tech-item {
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+      padding: 16px 12px;
+      border-radius: 24px;
+    }
+    .tech-item:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.5);
+    }
+    .tech-item i {
+      font-size: 4.2rem;
+      color: #0d9488;
+      margin-bottom: 12px;
+      transition: color 0.2s;
+    }
+    .tech-item:hover i {
+      color: #0a6b63;
+    }
+    .tech-item span {
+      display: block;
+      font-weight: 600;
+      color: #0b4a56;
+    }
+
+    /* cta section */
+    .cta-section {
+      background: linear-gradient(145deg, #0c6b6b, #0e7b89);
+      border-radius: 48px;
+      padding: 70px 50px;
+      text-align: center;
+      color: white;
+      margin: 50px 0;
+    }
+    .cta-btn {
+      background: white;
+      color: #0d6e75;
+      padding: 16px 42px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 32px;
+      display: inline-block;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+    .cta-btn:hover {
+      transform: scale(1.03);
+      background: #e2f7f5;
+    }
+
+    /* modal — aqua style */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(8, 70, 80, 0.6);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      opacity: 0; visibility: hidden;
+      transition: 0.25s;
+    }
+    .modal-overlay.active {
+      opacity: 1; visibility: visible;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 36px;
+      padding: 38px 34px;
+      max-width: 620px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      transform: scale(0.9);
+      transition: 0.25s;
+      box-shadow: 0 32px 48px -16px rgba(13, 80, 90, 0.3);
+      border: 1px solid #b2e0da;
+    }
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #cde8e9;
+    }
+    .modal-header i {
+      font-size: 2.4rem;
+      color: #0f9b8e;
+    }
+    .modal-header h2 {
+      font-size: 1.9rem;
+      color: #0a525f;
+    }
+    .modal-body {
+      color: #1d4a55;
+    }
+    .modal-body h3 {
+      color: #0b5868;
+      margin: 24px 0 14px;
+    }
+    .modal-body ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .modal-body li {
+      padding: 8px 0 8px 28px;
+      position: relative;
+    }
+    .modal-body li:before {
+      content: "🌊";
+      position: absolute;
+      left: 0;
+      opacity: 0.9;
+    }
+    .close-modal {
+      position: absolute;
+      top: 22px; right: 22px;
+      background: #e0f2f5;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #0d7a7a;
+      width: 42px; height: 42px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .close-modal:hover {
+      background: #c2e3e6;
+      color: #0a5e6b;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #3b7b86;
+      border-top: 1px solid #c7e3e8;
+      background: #eef9fc;
+      margin-top: 40px;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .container { padding: 0 22px; }
+      .navbar { padding: 14px 0; }
+      .logo { font-size: 1.5rem; }
+      .back-btn { padding: 8px 20px; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1.2rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .tech-stack { padding: 50px 28px; }
+      .tech-stack h2 { font-size: 2rem; }
+      .tech-icons { gap: 30px; }
+      .modal-content { padding: 30px 24px; }
+    }
+    @media (max-width: 480px) {
+      .back-btn span { display: none; }
+      .back-btn i { margin: 0; }
+    }
+
+    a, button, .service-card, .tech-item, .cta-btn { cursor: pointer; }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <section class="page">
+      <div class="left-menu">
+        <div class="left-menu-child"></div>
+        <div class="status">
+          <div class="profile-status">
+            <img class="profile-icon" alt="" src="assets/Profile@2x.png" />
+            <div class="available"></div>
+          </div>
+        </div>
+        <div class="profile">
+          <div class="container-profile">
+            <div class="details">
+              <div class="languages-name">Angga xpplg3</div>
+            </div>
+            <div class="profession">
+              <div class="font-end-developer">Front-end Developer</div>
+            </div>
+            <div class="socials">
+              <img class="facebook-icon" alt="" src="Facebook.svg" />
+              <img class="facebook-icon" alt="" src="Instagram.svg" />
+              <img class="facebook-icon" alt="" src="Twitter.svg" />
+              <img class="facebook-icon" alt="" src="Linkeding.svg" />
+              <img class="facebook-icon" alt="" src="Youtube.svg" />
+              <img class="facebook-icon" alt="" src="Dribbble.svg" />
+            </div>
+          </div>
+        </div>
+        <div class="menu"><div class="menu-child"></div></div>
+        <div class="personal-info">
+          <div class="descriptors">
+            <div class="item-details">
+              <div class="age-container">
+                <div class="age-container-child"></div>
+                <div class="age">Age:</div>
+              </div>
+              <div class="location-values">16</div>
+            </div>
+            <div class="identifiers">
+              <div class="item-info">
+                <div class="work-lifestyle-labels">
+                  <div class="work-lifestyle-labels-child"></div>
+                  <div class="age">Residence:</div>
+                </div>
+                <div class="location-values">ID</div>
+              </div>
+              <div class="item-info2">
+                <div class="work-lifestyle-labels">
+                  <div class="work-lifestyle-labels-item"></div>
+                  <div class="age">Freelance:</div>
+                </div>
+                <div class="available2">Available</div>
+              </div>
+              <div class="item-info3">
+                <div class="work-lifestyle-labels">
+                  <div class="work-lifestyle-labels-inner"></div>
+                  <div class="age">Address:</div>
+                </div>
+                <div class="location-values">magak, indonesia</div>
+              </div>
+              <div class="identifiers-child"></div>
+            </div>
+          </div>
+        </div>
+        <div class="language-details-wrapper">
+          <div class="language-details">
+            <div class="languages-name">Languages</div>
+            <div class="language-levels">
+              <div class="item-details">
+                <div class="font-end-developer">Indonesian</div>
+                <div class="language-separator">100%</div>
+              </div>
+              <div class="line-wrapper">
+                <div class="line"><div class="line-child"></div><div class="line-item"></div></div>
+              </div>
+              <div class="secondary-language">
+                <div class="item-details">
+                  <div class="font-end-developer">Jawa</div>
+                  <div class="div">80%</div>
+                </div>
+                <div class="line2"><div class="line-child"></div><div class="progress-bar"></div></div>
+              </div>
+              <div class="english-language">
+                <div class="language-item-english">
+                  <div class="font-end-developer">English</div>
+                  <div class="div">60%</div>
+                </div>
+                <div class="line3"><div class="line-child"></div><div class="spanish-progress-bar"></div></div>
+                <div class="english-language-child"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="skills">Skills</div>
+        <div class="skill-sets">
+          <div class="set-info">
+            <div class="item-details">
+              <div class="font-end-developer">Html</div>
+              <div class="div">90%</div>
+            </div>
+            <div class="line2"><div class="line-child"></div><div class="frontend-skill-bars"></div></div>
+          </div>
+          <div class="set-info">
+            <div class="item-details">
+              <div class="font-end-developer">CSS</div>
+              <div class="wordpress-info">85%</div>
+            </div>
+            <div class="line2"><div class="line-child"></div><div class="line-child4"></div></div>
+          </div>
+          <div class="set-info">
+            <div class="frame-wrapper">
+              <div class="js-parent">
+                <div class="font-end-developer">JS</div>
+                <div class="div">80%</div>
+              </div>
+            </div>
+            <div class="line6"><div class="line-child"></div><div class="line-child6"></div></div>
+          </div>
+          <div class="item-details">
+            <div class="font-end-developer">GitHub</div>
+            <div class="div4">75%</div>
+          </div>
+          <div class="level-boostrap">
+            <div class="line7"><div class="line-child"></div><div class="line-child8"></div></div>
+          </div>
+          <div class="name-boostrap-parent">
+            <div class="language-item-english">
+              <div class="font-end-developer">Bootstrap</div>
+              <div class="wordpress-info">85%</div>
+            </div>
+            <div class="line8"><div class="line-child"></div><div class="line-child4"></div></div>
+            <div class="frame-child"></div>
+          </div>
+        </div>
+        <div class="extra-skills-title">
+          <div class="languages-name">Extra Skills</div>
+        </div>
+        <div class="extra-skills-wrapper">
+          <div class="extra-skill-grid">
+            <div class="columns">
+              <div class="skill-sets-extra">
+                <div class="icons"><div class="icons2"><div class="icons3"><div class="icons2"><div class="icons-child"></div><div class="icons-item"></div></div></div></div></div>
+              </div>
+              <div class="font-end-developer">Bootstrap, Materialize</div>
+            </div>
+            <div class="columns">
+              <div class="skill-sets-extra">
+                <div class="icons"><div class="icons2"><div class="icons3"><div class="icons2"><div class="icons-child"></div><div class="icons-item"></div></div></div></div></div>
+              </div>
+              <div class="font-end-developer">Stylus, Sass, Less</div>
+            </div>
+            <div class="columns">
+              <div class="skill-sets-extra">
+                <div class="icons"><div class="icons2"><div class="icons3"><div class="icons2"><div class="icons-child"></div><div class="icons-item"></div></div></div></div></div>
+              </div>
+              <div class="font-end-developer">Gulp, Webpack, Grunt</div>
+            </div>
+            <div class="columns">
+              <div class="skill-sets-extra">
+                <div class="icons"><div class="icons2"><div class="icons3"><div class="icons2"><div class="icons-child"></div><div class="icons-item"></div></div></div></div></div>
+              </div>
+              <div class="font-end-developer">GIT Knowledge</div>
+            </div>
+          </div>
+        </div>
+        <div class="menu"><div class="menu-child"></div></div>
+        <div class="cv-button">
+          <button class="buttoncv2">
+            <div class="buttoncv22">
+              <div class="buttoncv">
+                <div class="buttoncv-child"></div>
+                <div class="download-cv-parent">
+                  <div class="download-cv">Download cv</div>
+                  <div class="action-icon">
+                    <img class="download-c-v-icon" alt="" src="Download-C-V-Icon.svg" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  <div class="main-content">
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-header" id="modalHeader">
+      <i class="fas fa-globe" id="modalIcon"></i>
+      <h2 id="modalTitle">Service Title</h2>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+</div>
+
+<div class="hero">
+  <div class="container">
+    <h1 data-aos="fade-up"><i class="fas fa-globe"></i> Web Development</h1>
+    <p data-aos="fade-up" data-aos-delay="150">Custom web solutions — modern, responsive, and aqua‑smooth</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="services-grid">
+    <div class="service-card" data-aos="fade-up" onclick="showServiceDetails('Frontend Development')">
+      <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+      <h3>Frontend Development</h3>
+      <p>React, Vue, or Angular — fast, responsive interfaces that engage users.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="100" onclick="showServiceDetails('Backend Development')">
+      <div class="service-icon"><i class="fas fa-server"></i></div>
+      <h3>Backend Development</h3>
+      <p>Scalable APIs with Node.js, Python, or Java. Microservices and databases.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="200" onclick="showServiceDetails('Full-Stack Development')">
+      <div class="service-icon"><i class="fas fa-code"></i></div>
+      <h3>Full-Stack Development</h3>
+      <p>End‑to‑end solutions — frontend, backend, and everything in between.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="300" onclick="showServiceDetails('E-Commerce Solutions')">
+      <div class="service-icon"><i class="fas fa-bag-shopping"></i></div>
+      <h3>E-Commerce Solutions</h3>
+      <p>Custom stores with payment integration and optimized checkout.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="400" onclick="showServiceDetails('CMS Development')">
+      <div class="service-icon"><i class="fas fa-pen-to-square"></i></div>
+      <h3>CMS Development</h3>
+      <p>WordPress or headless CMS — easy content management for your team.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="500" onclick="showServiceDetails('Web App Development')">
+      <div class="service-icon"><i class="fas fa-mobile-screen"></i></div>
+      <h3>Progressive Web Apps</h3>
+      <p>Installable web apps that work offline and feel native.</p>
+    </div>
+  </div>
+
+  <div class="tech-stack" data-aos="fade-up">
+    <h2>Our Tech Stack</h2>
+    <div class="tech-icons">
+      <div class="tech-item" onclick="showTechInfo('React')"><i class="fab fa-react"></i><span>React</span></div>
+      <div class="tech-item" onclick="showTechInfo('Vue.js')"><i class="fab fa-vuejs"></i><span>Vue.js</span></div>
+      <div class="tech-item" onclick="showTechInfo('Node.js')"><i class="fab fa-node-js"></i><span>Node.js</span></div>
+      <div class="tech-item" onclick="showTechInfo('Python')"><i class="fab fa-python"></i><span>Python</span></div>
+      <div class="tech-item" onclick="showTechInfo('MongoDB')"><i class="fas fa-database"></i><span>MongoDB</span></div>
+      <div class="tech-item" onclick="showTechInfo('AWS')"><i class="fas fa-cloud"></i><span>AWS</span></div>
+    </div>
+  </div>
+
+  <div class="cta-section" data-aos="zoom-in-up">
+    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ready to build?</h2>
+    <p style="font-size: 1.2rem; opacity: 0.95;">Let's discuss your project — no obligation, just good conversation.</p>
+    <button class="cta-btn" onclick="contactUs()">Get Free Consultation <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2026 SoftCore — crafted with 🌊 · Web Development Services</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  
+
+  </div>
+  <section class="right-menu">
+          <div class="right-menu-child"></div>
+          <button class="contrast-wrapper">
+            <img class="contrast-icon" loading="lazy" alt="" src="Contrast.svg" />
+          </button>
+          <div class="frame-parent8">
+            <div class="home-button-parent">
+              <div class="home-button">
+                <div class="union">
+                  <div class="rectangle-container">
+                    <div class="frame-child5"></div>
+                    <img class="polygon-icon" alt="" src="Polygon-1.svg" />
+                  </div>
+                </div>
+                <div class="home">Home</div>
+              </div>
+              <div class="home-wrapper">
+                <img class="home-icon" alt="" src="Home.svg" />
+              </div>
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Service.svg" />
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Cv.svg" />
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Portfolio.svg" />
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Blog.svg" />
+            </div>
+            <div class="service-wrapper">
+              <img class="home-icon" alt="" src="Contact.svg" />
+            </div>
+          </div>
+        </section>
+</div>
+  
+  <script src="js/web-development.js" defer></script>
+</body>
+</html>

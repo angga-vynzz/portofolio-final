@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembuatan Tas Belanja dari Plastik Bekas</title>
+
+  <style>
+    :root {
+      --primary: #1b7dd6;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #333;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    /* HEADER */
+    header {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+
+    header img {
+      border-radius: 15px;
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    header h1 {
+      font-size: 26px;
+      margin: 0;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* SECTION / CARD */
+    section {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 25px;
+      background: var(--card);
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: fade 0.6s ease;
+    }
+
+    @keyframes fade {
+      from {opacity: 0; transform: translateY(8px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-top: 0;
+      font-size: 22px;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      width: 60px;
+      height: 3px;
+      background: var(--primary);
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      border-radius: 2px;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    .harga {
+      background: #e0f4ff;
+      border-left: 6px solid var(--primary);
+    }
+
+    /* BERANDA BUTTON */
+    .btn-home {
+      display: block;
+      width: 180px;
+      margin: 30px auto;
+      padding: 12px 20px;
+      background: var(--primary);
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      transition: 0.3s ease;
+    }
+
+    .btn-home:hover {
+      background: #176bb8;
+      transform: scale(1.07);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0e1f3b;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 40px;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.2);
+    }
+
+    footer .line {
+      width: 70px;
+      height: 3px;
+      background: var(--primary);
+      margin: 10px auto 15px;
+      border-radius: 2px;
+    }
+
+    footer p {
+      margin: 5px 0;
+      opacity: 0.9;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <img src="assets/tas.jpg">
+    <h1>Pembuatan Tas Belanja dari Plastik Bekas</h1>
+  </header>
+
+  <section>
+    <h2>Latar Belakang</h2>
+    <p>Sampah plastik yang menumpuk dapat mencemari lingkungan. Dengan memanfaatkan plastik bekas menjadi tas belanja, kita dapat mengurangi limbah sekaligus membuat produk yang bermanfaat, kuat, dan ramah lingkungan.</p>
+  </section>
+
+  <section>
+    <h2>Tujuan</h2>
+    <ul>
+      <li>Mengurangi sampah plastik.</li>
+      <li>Membuat produk ramah lingkungan.</li>
+      <li>Memberikan inspirasi daur ulang kreatif.</li>
+      <li>Meningkatkan nilai ekonomi dari limbah plastik.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Alat & Bahan</h2>
+    <ul>
+      <li>Plastik bekas (kantong plastik)</li>
+      <li>Gunting</li>
+      <li>Setrika + alas kertas</li>
+      <li>Jarum dan benang</li>
+      <li>Penggaris & spidol</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Langkah Kerja</h2>
+    <ol>
+      <li>Bersihkan plastik bekas dari kotoran.</li>
+      <li>Potong plastik sesuai ukuran tas.</li>
+      <li>Lapisi plastik dengan kertas lalu setrika hingga menyatu membentuk lembaran tebal.</li>
+      <li>Bentuk pola tas belanja sesuai desain.</li>
+      <li>Jahit bagian sisi dan buat pegangan tas.</li>
+      <li>Tas belanja siap digunakan atau dijual.</li>
+    </ol>
+  </section>
+
+  <section class="harga">
+    <h2>Perkiraan Harga</h2>
+    <p><strong>Biaya pembuatan: Rp 10.000</strong></p>
+    <ul>
+      <li>Plastik bekas: -</li>
+      <li>Gunting: -</li>
+      <li>Setrika + alas kertas: -</li>
+      <li>Jarum dan benang: Rp 5.000</li>
+      <li>Penggaris & spidol: Rp 5.000</li>
+    </ul>
+
+    <p><strong>Harga penjualan: Rp 25.000</strong></p>
+    <p><strong>Laba: Rp 25.000 - Rp 10.000 = Rp 15.000</strong></p>
+  </section>
+
+  <a href="projek1.html" class="btn-home">⬅ Kembali ke Beranda</a>
+
+  <footer>
+    <div class="line"></div>
+    <p><strong>🌍 Limbah Jadi Berkah</strong></p>
+    <p>Kreatif • Ramah Lingkungan • Bernilai Ekonomi</p>
+    <p>© 2025 — Proyek Daur Ulang Kreatif</p>
+  </footer>
+
+</body>
+</html>

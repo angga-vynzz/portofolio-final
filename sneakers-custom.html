@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>KICKZ | Custom Sneaker Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="combined.css">
+  <style>
+    /* CUSTOM CURSOR */
+    body { cursor: none; }
+    #customCursor {
+      width: 20px; height: 20px;
+      border: 2px solid #3B82F6;
+      border-radius: 50%;
+      position: fixed; pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+    }
+    #customCursorDot {
+      width: 6px; height: 6px;
+      background: #3B82F6;
+      border-radius: 50%;
+      position: fixed; pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+    }
+    #customCursor.hover { width: 40px; height: 40px; background: rgba(59,130,246,0.15); }
+    @media (max-width: 768px) {
+      body { cursor: auto; }
+      #customCursor, #customCursorDot { display: none; }
+    }
+    /* Ubah cursor:pointer ke cursor:none untuk semua elemen interaktif */
+    a, button, [class*="cursor-pointer"] { cursor: none !important; }
+  </style>
+</head>
+<body class="font-body bg-[#F8FAFC] text-[#1E293B] overflow-x-hidden">
+
+<!-- CUSTOM CURSOR -->
+<div id="customCursor"></div>
+<div id="customCursorDot"></div>
+<script>
+(function(){
+  var cur = document.getElementById('customCursor');
+  var dot = document.getElementById('customCursorDot');
+  if(!cur || !dot) return;
+  document.addEventListener('mousemove', function(e){
+    cur.style.left = e.clientX + 'px';
+    cur.style.top = e.clientY + 'px';
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, [onclick]').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ cur.classList.add('hover'); });
+    el.addEventListener('mouseleave', function(){ cur.classList.remove('hover'); });
+  });
+})();
+</script>
+
+<!-- Navbar -->
+<nav class="fixed top-0 left-0 w-full z-[1000] bg-white/90 backdrop-blur-xl border-b border-[#E2E8F0] py-4 transition-all duration-300" id="navbar">
+  <div class="max-w-7xl mx-auto px-8 flex items-center justify-between">
+    <a href="index.html" class="font-heading text-3xl font-black text-[#0F172A] no-underline tracking-tight">
+      KICK<span class="text-[#3B82F6]">Z</span>
+    </a>
+    <ul class="hidden md:flex list-none gap-12">
+      <li><a href="#home"         class="text-[#475569] no-underline font-semibold text-sm uppercase hover:text-[#3B82F6] transition-colors">Home</a></li>
+      <li><a href="#categories"   class="text-[#475569] no-underline font-semibold text-sm uppercase hover:text-[#3B82F6] transition-colors">Categories</a></li>
+      <li><a href="#about"        class="text-[#475569] no-underline font-semibold text-sm uppercase hover:text-[#3B82F6] transition-colors">About</a></li>
+      <li><a href="#collection"   class="text-[#475569] no-underline font-semibold text-sm uppercase hover:text-[#3B82F6] transition-colors">Collection</a></li>
+      <li><a href="#testimonials" class="text-[#475569] no-underline font-semibold text-sm uppercase hover:text-[#3B82F6] transition-colors">Reviews</a></li>
+    </ul>
+    <div class="flex items-center gap-5">
+      <button id="signInBtn" class="hidden md:block bg-transparent border-2 border-[#3B82F6] text-[#3B82F6] px-6 py-2.5 rounded-full font-semibold text-sm uppercase hover:bg-[#3B82F6] hover:text-white transition-all">Sign In</button>
+      <span id="userGreeting" class="hidden md:block text-sm font-medium text-[#64748B] mr-2"></span>
+
+      <button id="searchIconBtn" class="nav-icon text-[#475569] text-xl relative bg-transparent border-none cursor-pointer">
+        <i class="fas fa-search"></i>
+      </button>
+
+      <div class="notification-wrapper">
+        <button class="nav-icon text-[#475569] text-xl relative bg-transparent border-none cursor-pointer" id="notifBell">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge" id="notifCount">3</span>
+        </button>
+        <div class="notification-dropdown" id="notifDropdown">
+          <div class="p-4 border-b border-[#F1F5F9]"><h3 class="font-bold text-[#0F172A]">Notifikasi</h3></div>
+          <div class="notif-item"><div class="notif-icon bg-green-100 text-green-600"><i class="fas fa-tag"></i></div><div class="flex-1"><p class="text-sm text-[#0F172A] font-semibold">Voucher Diskon 50%!</p><p class="text-xs text-[#64748B]">Klaim sekarang untuk pesanan pertamamu.</p></div></div>
+          <div class="notif-item"><div class="notif-icon bg-blue-100 text-blue-600"><i class="fas fa-truck"></i></div><div class="flex-1"><p class="text-sm text-[#0F172A] font-semibold">Pesanan Dikirim</p><p class="text-xs text-[#64748B]">Pesanan #KZ-2026 telah dikirim.</p></div></div>
+          <div class="notif-item"><div class="notif-icon bg-purple-100 text-purple-600"><i class="fas fa-gift"></i></div><div class="flex-1"><p class="text-sm text-[#0F172A] font-semibold">Hadiah Spesial</p><p class="text-xs text-[#64748B]">Anda mendapat akses early bird!</p></div></div>
+        </div>
+      </div>
+
+      <button id="cartIconBtn" class="nav-icon text-[#475569] text-xl relative bg-transparent border-none cursor-pointer">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="absolute -top-2 -right-2 bg-[#3B82F6] text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full flex items-center justify-center" id="cartBadge" style="display:none;">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Search Modal -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal-container" style="max-width:600px;">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-bold text-[#0F172A]"><i class="fas fa-search text-[#3B82F6] mr-2"></i>Cari Produk</h2>
+      <button class="modal-close" id="closeSearch"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="relative mb-4">
+      <input type="text" id="searchInput" class="input-field" placeholder="Cari sepatu custom...">
+      <button id="clearSearchBtn" class="absolute right-3 top-3 text-[#94A3B8] hover:text-[#0F172A]" style="display:none;"><i class="fas fa-times-circle"></i></button>
+    </div>
+    <div class="mb-4">
+      <h4 class="text-sm font-semibold text-[#64748B] mb-2">Riwayat Pencarian</h4>
+      <div id="searchHistory" class="space-y-1"></div>
+    </div>
+    <div>
+      <h4 class="text-sm font-semibold text-[#64748B] mb-2">Hasil Pencarian</h4>
+      <div id="searchResults" class="space-y-2 max-h-60 overflow-y-auto">
+        <p class="text-[#94A3B8] text-sm">Ketik untuk mencari...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section id="home" class="min-h-screen flex items-center relative pt-32 pb-20 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-8 relative z-10">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div data-aos="fade-up">
+        <span class="inline-block bg-blue-50 text-[#3B82F6] px-5 py-2 rounded-full text-sm font-semibold tracking-wider mb-6 border border-blue-200">⚡ LIMITED EDITION 2026</span>
+        <h1 class="font-heading text-[clamp(3.5rem,7vw,6rem)] font-black leading-none mb-6 uppercase text-[#0F172A]">STEP UP <br><span class="text-transparent bg-clip-text" style="-webkit-text-stroke:2px #3B82F6;">YOUR GAME</span></h1>
+        <p class="text-lg text-[#475569] max-w-[500px] mb-9">Custom sneakers designed for the streets. Hand-painted, premium materials, and 100% unique like your style.</p>
+        <div class="flex gap-5 mb-12">
+          <a href="#collection" class="inline-flex items-center gap-3 bg-[#3B82F6] text-white px-9 py-4 rounded-full font-bold text-sm uppercase tracking-wider border-2 border-[#3B82F6] hover:bg-transparent hover:text-[#3B82F6] transition-all">CHECK COLLECTION <i class="fas fa-arrow-right"></i></a>
+          <a href="#" id="watchVideoBtn" class="inline-flex items-center gap-2.5 bg-transparent text-[#475569] px-7 py-4 rounded-full font-semibold text-sm uppercase tracking-wide border-2 border-[#CBD5E1] hover:border-[#3B82F6] hover:text-[#3B82F6] transition-all"><i class="fas fa-play"></i> Watch Video</a>
+        </div>
+        <div class="flex gap-12">
+          <div class="flex flex-col"><span class="text-3xl font-black text-[#3B82F6]">5K+</span><span class="text-sm text-[#64748B] uppercase tracking-wide">Happy Customers</span></div>
+          <div class="flex flex-col"><span class="text-3xl font-black text-[#3B82F6]">100+</span><span class="text-sm text-[#64748B] uppercase tracking-wide">Designs</span></div>
+          <div class="flex flex-col"><span class="text-3xl font-black text-[#3B82F6]">24/7</span><span class="text-sm text-[#64748B] uppercase tracking-wide">Support</span></div>
+        </div>
+      </div>
+      <div class="relative" data-aos="fade-left" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=1000" alt="Hero Sneaker" class="w-full max-w-[550px] drop-shadow-[0_30px_40px_rgba(0,0,0,0.15)] -rotate-12 hero-shoe-float">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section id="categories" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="text-sm font-semibold tracking-[3px] text-[#3B82F6] block mb-4">// QUICK ACCESS</span>
+      <h2 class="font-heading text-5xl font-black uppercase mb-4 text-[#0F172A]">SHOP BY <span class="text-[#3B82F6]">CATEGORY</span></h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" data-aos="fade-up">
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('Shopee Pilih Lokal')"><i class="fas fa-store text-3xl text-[#3B82F6]"></i><h3 class="font-semibold text-[#0F172A] mt-2">Shopee Pilih Lokal</h3></div>
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('Shopee Mall')"><i class="fas fa-crown text-3xl text-[#3B82F6]"></i><h3 class="font-semibold text-[#0F172A] mt-2">Shopee Mall</h3></div>
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('Pulsa & Tagihan')"><i class="fas fa-ticket-alt text-3xl text-[#3B82F6]"></i><h3 class="font-semibold text-[#0F172A] mt-2">Pulsa &amp; Tagihan</h3></div>
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('Flash Sale')"><i class="fas fa-bolt text-3xl text-[#3B82F6]"></i><h3 class="font-semibold text-[#0F172A] mt-2">Flash Sale</h3></div>
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('Supermarket')"><i class="fas fa-shopping-cart text-3xl text-[#3B82F6]"></i><h3 class="font-semibold text-[#0F172A] mt-2">Supermarket</h3></div>
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('Dikelola Shopee')"><i class="fas fa-shield-alt text-3xl text-[#3B82F6]"></i><h3 class="font-semibold text-[#0F172A] mt-2">Dikelola Shopee</h3></div>
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('FitCheck Diskon 25%')"><i class="fas fa-tshirt text-3xl text-emerald-500"></i><h3 class="font-semibold text-[#0F172A] mt-2">FitCheck Diskon 25%</h3></div>
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('Gratis Ongkir')"><i class="fas fa-truck text-3xl text-sky-500"></i><h3 class="font-semibold text-[#0F172A] mt-2">Gratis Ongkir</h3></div>
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('Shopee Barokah')"><i class="fas fa-moon text-3xl text-indigo-500"></i><h3 class="font-semibold text-[#0F172A] mt-2">Shopee Barokah</h3></div>
+      <div class="category-btn bg-[#F8FAFC] rounded-2xl p-6 text-center border border-[#E2E8F0] hover:border-[#3B82F6] cursor-pointer transition-all" onclick="goToCategory('Semua Promo')"><i class="fas fa-tags text-3xl text-amber-500"></i><h3 class="font-semibold text-[#0F172A] mt-2">Semua Promo</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-24 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-sm font-semibold tracking-[3px] text-[#3B82F6] block mb-4">// WHY WE'RE DIFFERENT</span>
+      <h2 class="font-heading text-[clamp(2.5rem,5vw,4rem)] font-black uppercase mb-5 text-[#0F172A]">MORE THAN JUST <span class="text-[#3B82F6]">SNEAKERS</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div data-aos="fade-right">
+        <p class="text-2xl font-bold mb-6 leading-relaxed text-[#0F172A]">Born from the streets of Jakarta, <strong class="text-[#3B82F6]">KICKZ</strong> is a movement.</p>
+        <p class="text-[#475569] mb-8">Every pair is a canvas. Our in-house artists hand-paint and customize each sneaker with premium paints, ensuring no two pairs are ever the same.</p>
+        <ul class="list-none space-y-4">
+          <li class="flex items-center gap-3 text-[#334155]"><i class="fas fa-check-circle text-[#3B82F6]"></i> 100% Hand-Painted</li>
+          <li class="flex items-center gap-3 text-[#334155]"><i class="fas fa-check-circle text-[#3B82F6]"></i> Premium Materials</li>
+          <li class="flex items-center gap-3 text-[#334155]"><i class="fas fa-check-circle text-[#3B82F6]"></i> Limited Drops Every Friday</li>
+        </ul>
+        <a href="about.html" class="inline-flex items-center gap-3 bg-[#3B82F6] text-white px-9 py-4 rounded-full font-bold text-sm uppercase tracking-wider border-2 border-[#3B82F6] hover:bg-transparent hover:text-[#3B82F6] transition-all mt-8">OUR STORY <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div data-aos="fade-left">
+        <div class="grid grid-cols-2 gap-5">
+          <div class="col-span-2 h-[250px] rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=600" alt="Artist" class="w-full h-full object-cover"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Collection Section -->
+<section id="collection" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="text-sm font-semibold tracking-[3px] text-[#3B82F6] block mb-4">// FRESH DROPS</span>
+      <h2 class="font-heading text-[clamp(2.5rem,5vw,4rem)] font-black uppercase mb-4 text-[#0F172A]">CUSTOM <span class="text-[#3B82F6]">COLLECTION</span></h2>
+    </div>
+    <div class="flex justify-center gap-4 mb-12 flex-wrap">
+      <button class="filter-btn bg-[#3B82F6] text-white px-7 py-2.5 rounded-full font-semibold text-sm uppercase border-2 border-[#3B82F6]" data-filter="all">All</button>
+      <button class="filter-btn bg-transparent border-2 border-[#CBD5E1] text-[#64748B] px-7 py-2.5 rounded-full font-semibold text-sm uppercase hover:border-[#3B82F6] hover:text-[#3B82F6] transition-all" data-filter="high-top">High-Top</button>
+      <button class="filter-btn bg-transparent border-2 border-[#CBD5E1] text-[#64748B] px-7 py-2.5 rounded-full font-semibold text-sm uppercase hover:border-[#3B82F6] hover:text-[#3B82F6] transition-all" data-filter="low-top">Low-Top</button>
+      <button class="filter-btn bg-transparent border-2 border-[#CBD5E1] text-[#64748B] px-7 py-2.5 rounded-full font-semibold text-sm uppercase hover:border-[#3B82F6] hover:text-[#3B82F6] transition-all" data-filter="limited">Limited</button>
+      <button class="filter-btn bg-transparent border-2 border-[#CBD5E1] text-[#64748B] px-7 py-2.5 rounded-full font-semibold text-sm uppercase hover:border-[#3B82F6] hover:text-[#3B82F6] transition-all" data-filter="bestseller">Bestseller</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="productGrid"></div>
+    <div class="text-center mt-16" data-aos="fade-up">
+      <a href="collection.html" class="inline-flex items-center gap-3 bg-[#3B82F6] text-white px-9 py-4 rounded-full font-bold text-sm uppercase tracking-wider border-2 border-[#3B82F6] hover:bg-transparent hover:text-[#3B82F6] transition-all">VIEW ALL COLLECTION <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="py-24 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="text-center mb-16"><span class="text-sm font-semibold tracking-[3px] text-[#3B82F6] block mb-4">// WHAT THEY SAY</span><h2 class="font-heading text-5xl font-black uppercase text-[#0F172A]">CUSTOMER <span class="text-[#3B82F6]">LOVE</span></h2></div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-3xl p-8 border border-[#E2E8F0] hover:border-[#3B82F6] transition-all shadow-sm" data-aos="fade-up" data-aos-delay="100"><div class="text-amber-400 mb-4">★★★★★</div><p class="text-[#334155] leading-relaxed mb-6">"The quality is insane! Got so many compliments. Will definitely cop again!"</p><div class="flex items-center gap-4"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200" class="w-12 h-12 rounded-full border-2 border-[#3B82F6]"><div><h4 class="font-semibold text-[#0F172A]">Alex Chen</h4><span class="text-sm text-[#64748B]">@alexkicks · Jakarta</span></div></div></div>
+      <div class="bg-white rounded-3xl p-8 border border-[#E2E8F0] hover:border-[#3B82F6] transition-all shadow-sm" data-aos="fade-up" data-aos-delay="200"><div class="text-amber-400 mb-4">★★★★★</div><p class="text-[#334155] leading-relaxed mb-6">"Finally a local brand that gets it. The details are crazy and shipping was super fast. 10/10!"</p><div class="flex items-center gap-4"><img src="https://images.unsplash.com/photo-1494790108755-2612896bf9d4?q=80&w=200" class="w-12 h-12 rounded-full border-2 border-[#3B82F6]"><div><h4 class="font-semibold text-[#0F172A]">Sarah Johnson</h4><span class="text-sm text-[#64748B]">@sarahsneaks · Bandung</span></div></div></div>
+      <div class="bg-white rounded-3xl p-8 border border-[#E2E8F0] hover:border-[#3B82F6] transition-all shadow-sm" data-aos="fade-up" data-aos-delay="300"><div class="text-amber-400 mb-4">★★★★★</div><p class="text-[#334155] leading-relaxed mb-6">"Ordered the Neo Tokyo for my boyfriend's birthday. He literally screamed when he opened the box. Highly recommended!"</p><div class="flex items-center gap-4"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200" class="w-12 h-12 rounded-full border-2 border-[#3B82F6]"><div><h4 class="font-semibold text-[#0F172A]">Maya Putri</h4><span class="text-sm text-[#64748B]">@mayaputri · Surabaya</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-16">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="bg-gradient-to-br from-[#EFF6FF] to-white rounded-[40px] p-16 text-center border border-[#BFDBFE]" data-aos="zoom-in">
+      <h2 class="font-heading text-5xl font-black mb-4 text-[#0F172A]">GET THE LATEST <span class="text-[#3B82F6]">DROPS</span></h2>
+      <p class="text-[#475569] mb-8 text-lg">Subscribe and get 10% off your first custom order.</p>
+      <form class="newsletter-form flex flex-col md:flex-row gap-4 max-w-[500px] mx-auto">
+        <input type="email" placeholder="Enter your email address" class="flex-1 bg-white border border-[#CBD5E1] py-4 px-6 rounded-full text-[#0F172A] outline-none focus:border-[#3B82F6]">
+        <button type="submit" class="bg-[#3B82F6] text-white px-9 py-4 rounded-full font-bold uppercase border-2 border-[#3B82F6] hover:bg-transparent hover:text-[#3B82F6] transition-all">SUBSCRIBE</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-white py-16 border-t border-[#E2E8F0]">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+      <div>
+        <a href="index.html" class="font-heading text-4xl font-black text-[#0F172A] no-underline">KICK<span class="text-[#3B82F6]">Z</span></a>
+        <p class="text-[#64748B] mt-4">Custom sneakers for the culture. Jakarta, Indonesia.</p>
+        <div class="flex gap-4 mt-6">
+          <a href="#" class="w-11 h-11 bg-[#F1F5F9] rounded-full flex items-center justify-center text-[#475569] hover:bg-[#3B82F6] hover:text-white transition-all border border-[#E2E8F0]"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="w-11 h-11 bg-[#F1F5F9] rounded-full flex items-center justify-center text-[#475569] hover:bg-[#3B82F6] hover:text-white transition-all border border-[#E2E8F0]"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="w-11 h-11 bg-[#F1F5F9] rounded-full flex items-center justify-center text-[#475569] hover:bg-[#3B82F6] hover:text-white transition-all border border-[#E2E8F0]"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div><h4 class="text-lg font-semibold mb-6 text-[#0F172A]">Shop</h4><ul class="list-none space-y-3"><li><a href="collection.html" class="text-[#64748B] no-underline hover:text-[#3B82F6]">All Collection</a></li><li><a href="#" class="text-[#64748B] no-underline hover:text-[#3B82F6]">New Drops</a></li><li><a href="#" class="text-[#64748B] no-underline hover:text-[#3B82F6]">Custom Order</a></li></ul></div>
+      <div><h4 class="text-lg font-semibold mb-6 text-[#0F172A]">Support</h4><ul class="list-none space-y-3"><li><a href="#" class="text-[#64748B] no-underline hover:text-[#3B82F6]">Help Center</a></li><li><a href="#" class="text-[#64748B] no-underline hover:text-[#3B82F6]">Shipping Info</a></li><li><a href="#" class="text-[#64748B] no-underline hover:text-[#3B82F6]">Returns</a></li></ul></div>
+      <div><h4 class="text-lg font-semibold mb-6 text-[#0F172A]">Contact</h4><ul class="list-none space-y-3 text-[#64748B]"><li><i class="fas fa-map-marker-alt text-[#3B82F6] mr-2"></i> Jl. Sudirman No. 123, Jakarta</li><li><i class="fas fa-phone text-[#3B82F6] mr-2"></i> +62 812-3456-7890</li><li><i class="fas fa-envelope text-[#3B82F6] mr-2"></i> hello@kickzstore.com</li></ul></div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[#E2E8F0] text-[#64748B] text-sm">
+      <p>&copy; 2026 KICKZ CUSTOM. All rights reserved.</p>
+      <div class="flex gap-6 mt-4 md:mt-0">
+        <a href="#" class="text-[#64748B] no-underline hover:text-[#3B82F6]">Privacy Policy</a>
+        <a href="#" class="text-[#64748B] no-underline hover:text-[#3B82F6]">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Video Modal -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-container" style="max-width:800px;padding:0;background:#000;">
+    <div class="flex justify-between items-center p-4 bg-[#1E293B]">
+      <h3 class="text-lg font-bold text-white"><i class="fas fa-play-circle text-[#3B82F6] mr-2"></i>KICKZ Video</h3>
+      <button class="modal-close" id="closeVideoModal"><i class="fas fa-times"></i></button>
+    </div>
+    <video id="videoPlayer" src="assets/spatu.mp4" controls playsinline style="width:100%;display:block;max-height:400px;" preload="auto"></video>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast-notification"></div>
+
+<!-- Sign In Modal -->
+<div class="modal-overlay" id="signInModal">
+  <div class="modal-container">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-[#0F172A]">Sign In</h2>
+      <button class="modal-close" id="closeSignIn"><i class="fas fa-times"></i></button>
+    </div>
+    <input type="text"  class="input-field" placeholder="Nama Lengkap"    id="signInName">
+    <input type="email" class="input-field" placeholder="Email Address"   id="signInEmail">
+    <button class="btn-primary mt-4" id="submitSignIn">MASUK</button>
+    <p class="text-xs text-[#64748B] mt-4 text-center">Dengan masuk, Anda menyetujui syarat &amp; ketentuan.</p>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-container" style="max-width:600px;">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-bold text-[#0F172A]"><i class="fas fa-shopping-bag text-[#3B82F6] mr-2"></i> Keranjang Saya</h2>
+      <button class="modal-close" id="closeCart"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="cartItemsContainer" style="max-height:300px;overflow-y:auto;"></div>
+    <div class="border-t border-[#E2E8F0] pt-4 mt-4">
+      <div class="flex justify-between text-lg font-bold mb-4">
+        <span class="text-[#0F172A]">Total Harga:</span>
+        <span class="text-[#3B82F6]" id="cartTotal">Rp0</span>
+      </div>
+      <button class="btn-primary" id="checkoutBtn"><i class="fas fa-lock mr-2"></i> Checkout</button>
+      <a href="cart.html" class="block text-center text-[#3B82F6] mt-3 text-sm hover:underline">Lihat Halaman Keranjang Penuh</a>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-container" style="max-width:550px;">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-bold text-[#0F172A]">Nominal Pembayaran</h2>
+      <button class="modal-close" id="closePayment"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="bg-[#F1F5F9] p-4 rounded-xl mb-4">
+      <p class="text-sm text-[#64748B]">Total Pembayaran</p>
+      <p class="text-3xl font-bold text-[#3B82F6]" id="paymentAmount">Rp0</p>
+    </div>
+    <label class="block text-sm font-medium mb-2 text-[#0F172A]">Pilih Nominal (IDR)</label>
+    <div class="grid grid-cols-3 gap-2 mb-4">
+      <button class="nominal-btn bg-[#F1F5F9] py-2 rounded-lg hover:bg-[#3B82F6] hover:text-white transition-colors text-[#334155]" data-nominal="10000">10.000</button>
+      <button class="nominal-btn bg-[#F1F5F9] py-2 rounded-lg hover:bg-[#3B82F6] hover:text-white transition-colors text-[#334155]" data-nominal="25000">25.000</button>
+      <button class="nominal-btn bg-[#F1F5F9] py-2 rounded-lg hover:bg-[#3B82F6] hover:text-white transition-colors text-[#334155]" data-nominal="50000">50.000</button>
+      <button class="nominal-btn bg-[#F1F5F9] py-2 rounded-lg hover:bg-[#3B82F6] hover:text-white transition-colors text-[#334155]" data-nominal="100000">100.000</button>
+      <button class="nominal-btn bg-[#F1F5F9] py-2 rounded-lg hover:bg-[#3B82F6] hover:text-white transition-colors text-[#334155]" data-nominal="200000">200.000</button>
+      <button class="nominal-btn bg-[#3B82F6] text-white py-2 rounded-lg font-bold" data-nominal="custom">Custom</button>
+    </div>
+    <input type="number" class="input-field" placeholder="Atau masukkan nominal lain (min. 10.000)" id="customNominal">
+    <div class="mb-4"><label class="block text-sm font-medium mb-2 text-[#0F172A]">Nama Anda</label><input type="text"  class="input-field" placeholder="Nama lengkap"       id="payerName"></div>
+    <div class="mb-4"><label class="block text-sm font-medium mb-2 text-[#0F172A]">Email</label><input type="email" class="input-field" placeholder="email@example.com" id="payerEmail"></div>
+    <div class="flex items-start gap-2 mb-4">
+      <input type="checkbox" id="agreeTerms" class="mt-1 accent-[#3B82F6]">
+      <label for="agreeTerms" class="text-xs text-[#64748B]">Saya menyatakan transaksi ini murni dukungan, tidak dapat dikembalikan.</label>
+    </div>
+    <button class="btn-primary" id="payNowBtn"><i class="fas fa-credit-card mr-2"></i> Bayar Sekarang</button>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-container text-center">
+    <i class="fas fa-check-circle text-6xl text-emerald-500 mb-4"></i>
+    <h2 class="text-2xl font-bold mb-2 text-[#0F172A]">Pembayaran Berhasil!</h2>
+    <p class="text-[#64748B] mb-4">Terima kasih. Pesanan Anda sedang diproses.</p>
+    <button class="btn-primary" id="closeSuccess">Kembali ke Beranda</button>
+  </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="modal-overlay" id="productDetailModal">
+  <div class="modal-container" style="max-width:550px;padding:0;">
+    <div class="relative">
+      <img id="detailProductImg" src="" class="w-full h-64 object-cover rounded-t-2xl" alt="Product Image">
+      <button class="absolute top-4 right-4 modal-close bg-white/80 hover:bg-[#3B82F6] hover:text-white" id="closeProductDetail"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="p-6">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="detailProductName" class="text-2xl font-bold text-[#0F172A]"></h3>
+          <p id="detailProductDesc" class="text-[#64748B] text-sm mt-1"></p>
+        </div>
+        <div class="text-right">
+          <span id="detailProductPrice" class="text-3xl font-bold text-[#3B82F6]"></span>
+          <span id="detailOriginalPrice" class="text-sm text-[#94A3B8] line-through ml-2"></span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 mt-2">
+        <span class="text-amber-400 text-sm">★★★★★</span>
+        <span class="text-[#94A3B8] text-xs">4.9 | 2.4RB Penilaian | 5RB+ Terjual</span>
+      </div>
+      <div class="flex gap-2 my-4">
+        <span class="w-8 h-8 bg-[#0F172A] rounded-full border-2 border-[#CBD5E1] cursor-pointer hover:border-[#3B82F6]"></span>
+        <span class="w-8 h-8 bg-white    rounded-full border-2 border-[#CBD5E1] cursor-pointer hover:border-[#3B82F6]"></span>
+        <span class="w-8 h-8 bg-red-500  rounded-full border-2 border-[#CBD5E1] cursor-pointer hover:border-[#3B82F6]"></span>
+        <span class="w-8 h-8 bg-blue-500 rounded-full border-2 border-[#CBD5E1] cursor-pointer hover:border-[#3B82F6]"></span>
+      </div>
+      <div class="flex gap-4 mt-6">
+        <button class="flex-1 bg-transparent border-2 border-[#3B82F6] text-[#3B82F6] py-3 rounded-full font-bold hover:bg-[#3B82F6] hover:text-white transition-all" onclick="addToCartFromDetail()">Masukkan Keranjang</button>
+        <button class="flex-1 bg-[#3B82F6] text-white py-3 rounded-full font-bold hover:bg-[#2563EB] transition-all" onclick="buyNowFromDetail()">Beli Sekarang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="index.html" class="btn-kembali-fixed">
+  <i class="bi bi-arrow-left"></i> Kembali
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script src="combined.js"></script>
+  
+  <script src="js/sneakers-custom.js" defer></script>
+</body>
+</html>
